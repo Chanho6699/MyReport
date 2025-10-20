@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset ="utf-8">
+        <title>단어장 만들기</title>
+    </head>
+    <body>
+        <h3>나의 단어장 만들기</h3>
+        <hr>
+        영단어 <input type="text" id ="word" ><br>
+        단어뜻 <input type="text" id ="kor"><br><br>
+        <p id = "state"></p>
+        <input type = "button" value="단어 저장" id = "save" onclick = "saveWord()">
+        <input type = "button" value="영단어 검색" id = "search" onclick = "searchWord()">
+        <input type = "button" value="단어 삭제" id = "delete" onclick = "deleteWord()">
+        <input type = "button" value="전체 보기" id = "view" onclick = "viewWords()">
+        
+        <script>
+            let word = document.getElementById("word");
+            let kor = document.getElementById("kor");
+            let state = document.getElementById("state");
+
+            function saveWord(){
+                state.textContent = "";
+                if(!window.localStorage){
+                    alert("로컬스토리지를 지원하지 않습니다.");
+                    return;
+                }
+
+                localStorage.setItem(word.value,kor.value);
+                state.textContent = word.value + ":" + kor.value + " 저장완료";
+            }
+
+            function searchWord(){
+                state.textContent = "";
+                if(!window.localStorage){
+                    alert("로컬스토리지를 지원하지 않습니다.");
+                    return;
+                }
+
+                let result = localStorage.getItem(word.value);
+                if(result == null){
+                    state.textContent = "<!> 저장되어 있지 않은 단어입니다.";
+                }
+                else{
+                    kor.value = result;
+                }
+            }
+
+            function deleteWord(){
+                state.textContent = "";
+                if(!window.localStorage){
+                    alert("로컬스토리지를 지원하지 않습니다.");
+                    return;
+                }
+
+                localStorage.removeItem(word.value);
+            }
+
+            function viewWords(){
+                state.textContent = "";
+                if(!window.localStorage){
+                    alert("로컬스토리지를 지원하지 않습니다.");
+                    return;
+                }
+
+                let viewWin = window.open("", "_blank","width=800,height=600");
+                let doc = viewWin.document;
+
+                doc.write(`
+                        <!DOCTYPE html>
+                            <html>
+                                <head>
+                                    <meta charset="utf-8">
+                                    <title>단어장 모두 출력</title>
+                                </head>
+                                <body>
+                                   <h3>나의 단어장 모두 출력</h3>
+                                    <hr>
+                `);
+
+                for (let i = 0; i < localStorage.length; i++) {
+                    let key = localStorage.key(i);
+                    let value = localStorage.getItem(key);
+                    doc.write((i + 1) + " " + key + " " + value + "<br>");
+                }
+
+                doc.write(`
+                                </body>
+                                </html>
+                `);
+                doc.close();
+            }
+        </script>
+    </body>
+</html>

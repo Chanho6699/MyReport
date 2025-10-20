@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>단어장 모두 출력</title>
+        <script>
+            window.addEventListener("load",onload,false);
+        </script>
+    </head>
+    <body>
+        <h3>나의 단어장 모두 출력</h3>
+        <hr>
+        <script>
+            function onload(){
+                for(let i=0;i<localStorage.length;i++){
+                    let key = localStorage.key(i);
+                    let value = localStorage.getItem(key);
+                    document.write((i+1)+" "+key+" "+value+"<br>");
+                }
+            }
+        </script>
+    </body>
+</html>
